@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GreenTech Summit 2026</title>
+
+<style>
+
+/* BODY */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #254E35;
+    color: #F8F9FA;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 90px 20px;
+    background: linear-gradient(135deg, #254E35, #3A7D5D);
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin: 0;
+    color: #D1C4A5;
+}
+
+.hero p {
+    margin-top: 10px;
+    color: #F8F9FA;
+}
+
+/* COUNTDOWN */
+.countdown {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.countdown div {
+    background: #3A7D5D;
+    padding: 15px;
+    border-radius: 12px;
+    min-width: 80px;
+}
+
+/* NAV */
+nav {
+    text-align: center;
+    padding: 14px;
+    background: #1E3A2F;
+}
+
+nav a {
+    margin: 0 18px;
+    color: #D1C4A5;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: #F8F9FA;
+}
+
+/* SECTION */
+section {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 30px;
+    background: #2F5D44;
+    border-radius: 16px;
+}
+
+section h2 {
+    color: #D1C4A5;
+}
+
+/* SPEAKERS */
+.speakers {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    width: 220px;
+    background: #3A7D5D;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    background: #4F9D75;
+}
+
+/* FORM */
+form {
+    max-width: 500px;
+    margin: auto;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: none;
+    background: #3A7D5D;
+    color: white;
+}
+
+form textarea {
+    height: 110px;
+    resize: none;
+}
+
+form input::placeholder,
+form textarea::placeholder {
+    color: #D1C4A5;
+    opacity: 0.7;
+}
+
+form button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #D1C4A5;
+    color: #254E35;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+form button:hover {
+    transform: scale(1.05);
+}
+
+/* POPUP */
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-box {
+    background: #2F5D44;
+    padding: 30px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .countdown {
+        flex-wrap: wrap;
+    }
+
+    .card {
+        width: 85%;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <h1>GreenTech Summit 2026</h1>
+    <p>Innovating for a Sustainable Future 🌍</p>
+
+    <div class="countdown">
+        <div><span id="days">0</span><br>Days</div>
+        <div><span id="hours">0</span><br>Hours</div>
+        <div><span id="minutes">0</span><br>Minutes</div>
+        <div><span id="seconds">0</span><br>Seconds</div>
+    </div>
+</div>
+
+<!-- NAV -->
+<nav>
+    <a href="#about">About</a>
+    <a href="#speakers">Speakers</a>
+    <a href="#register">Register</a>
+</nav>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2>About Event</h2>
+    <p>
+        GreenTech Summit 2026 focuses on sustainable technology, eco-friendly innovations, 
+        and the future of green computing. Join developers, engineers, and innovators 
+        working towards a smarter and greener world.
+    </p>
+</section>
+
+<!-- SPEAKERS -->
+<section id="speakers">
+    <h2>Speakers</h2>
+
+    <div class="speakers">
+        <div class="card">
+            <h3>Ali Khan</h3>
+            <p>Frontend Developer</p>
+        </div>
+
+        <div class="card">
+            <h3>Sara Ahmed</h3>
+            <p>AI Researcher</p>
+        </div>
+
+        <div class="card">
+            <h3>Usman Tariq</h3>
+            <p>Software Engineer</p>
+        </div>
+    </div>
+</section>
+
+<!-- REGISTER -->
+<section id="register">
+    <h2>Register Now</h2>
+
+    <form onsubmit="submitForm(event)">
+        <input type="text" placeholder="Full Name" required>
+        <input type="email" placeholder="Email Address" required>
+        <textarea placeholder="Why are you interested in this event?"></textarea>
+        <button type="submit">Register Now</button>
+    </form>
+</section>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <h2>🎉 Registered!</h2>
+        <p>Welcome to GreenTech Summit 2026</p>
+    </div>
+</div>
+
+<script>
+
+function submitForm(e){
+    e.preventDefault();
+
+    document.getElementById("popup").style.display = "flex";
+    e.target.reset();
+
+    setTimeout(()=>{
+        document.getElementById("popup").style.display = "none";
+    },3000);
+}
+
+const eventDate = new Date("Nov 20, 2026 10:00:00").getTime();
+
+setInterval(()=>{
+    const now = new Date().getTime();
+    const diff = eventDate - now;
+
+    document.getElementById("days").innerText = Math.floor(diff/(1000*60*60*24));
+    document.getElementById("hours").innerText = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    document.getElementById("minutes").innerText = Math.floor((diff%(1000*60*60))/(1000*60));
+    document.getElementById("seconds").innerText = Math.floor((diff%(1000*60))/1000);
+},1000);
+
+</script>
+
+</body>
+</html>
